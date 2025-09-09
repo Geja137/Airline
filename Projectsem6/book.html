@@ -1,0 +1,357 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Book a Flight</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap');
+
+        :root {
+            --primary-color: #0056b3; /* A professional blue */
+            --secondary-color: #e6f7ff; /* Lighter blue for cards */
+            --dark-color: #2c3e50; /* Dark navy for text and background */
+            --light-color: #f0f8ff; /* Light blue for body background */
+            --white-color: #ffffff;
+            --hero-overlay: rgba(0, 0, 0, 0.5);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            line-height: 1.6;
+            background-color: var(--light-color);
+            color: var(--dark-color);
+        }
+
+        .container {
+            max-width: 1100px;
+            margin: auto;
+            overflow: hidden;
+            padding: 0 20px;
+        }
+
+        .navbar {
+            background-color: var(--primary-color);
+            color: var(--white-color);
+            height: 60px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0 20px;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.2);
+        }
+
+        .navbar .logo {
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: var(--white-color);
+            text-decoration: none;
+            transition: color 0.3s ease;
+        }
+
+        .navbar .logo:hover {
+            color: var(--secondary-color);
+        }
+
+        .navbar-links a {
+            color: var(--white-color);
+            text-decoration: none;
+            font-weight: 600;
+            margin-left: 25px;
+            transition: color 0.3s ease;
+        }
+
+        .navbar-links a:hover {
+            color: var(--secondary-color);
+        }
+
+        .main-content {
+            padding: 40px 0;
+            text-align: center;
+        }
+
+        h1 {
+            color: var(--primary-color);
+            font-size: 2.5rem;
+        }
+
+        .header-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+            flex-wrap: wrap;
+        }
+
+        .filter-section {
+            background-color: var(--white-color);
+            padding: 10px 20px;
+            border-radius: 10px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+        }
+
+        .filter-section label {
+            font-size: 1rem;
+            margin-right: 5px;
+        }
+
+        .filter-section input[type="date"] {
+            padding: 8px;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+        }
+
+        .flight-list {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 20px;
+            padding: 0 20px;
+        }
+
+        .flight-card {
+            background: var(--white-color);
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+            text-align: left;
+            transition: transform 0.3s ease;
+            min-width: 300px;
+            flex: 1 1 auto;
+            cursor: pointer;
+        }
+
+        .flight-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .flight-link {
+            text-decoration: none;
+            color: inherit;
+        }
+        
+        .flight-link:hover .flight-card {
+            background-color: var(--secondary-color);
+        }
+
+        .flight-card h3 {
+            font-size: 1.4rem;
+            margin-bottom: 10px;
+            color: var(--primary-color);
+        }
+
+        .flight-card p {
+            margin: 5px 0;
+        }
+
+        .pagination {
+            margin-top: 30px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .pagination button {
+            background-color: var(--primary-color);
+            color: var(--white-color);
+            border: none;
+            padding: 10px 15px;
+            border-radius: 5px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: background-color 0.3s ease;
+        }
+
+        .pagination button:hover:not(:disabled) {
+            background-color: #004085;
+        }
+
+        .pagination button:disabled {
+            background-color: #ccc;
+            cursor: not-allowed;
+        }
+
+        footer {
+            background: var(--dark-color);
+            color: var(--white-color);
+            text-align: center;
+            padding: 20px 0;
+            margin-top: 40px;
+        }
+
+        /* Responsive design for mobile devices */
+        @media (max-width: 768px) {
+            .navbar {
+                flex-direction: column;
+                height: auto;
+                padding: 15px;
+            }
+
+            .navbar .logo {
+                margin-bottom: 10px;
+            }
+
+            .navbar-links a {
+                margin: 0 10px;
+            }
+
+            h1 {
+                font-size: 2rem;
+            }
+            
+            .header-container {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 15px;
+            }
+        }
+    </style>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+</head>
+<body>
+
+    <header class="navbar">
+        <a href="index.html" class="logo">SwiftFly Airlines</a>
+        <nav class="navbar-links">
+            <a href="login.html">Login</a>
+            <a href="signup.html">Signup</a>
+        </nav>
+    </header>
+
+    <main class="main-content">
+        <div class="container">
+            <div class="header-container">
+                <h1>Available Flights</h1>
+                <div class="filter-section">
+                    <label for="date-filter">Filter by Date:</label>
+                    <input type="date" id="date-filter">
+                </div>
+            </div>
+
+            <div class="flight-list" id="flight-list">
+                <!-- Flight cards will be injected here by JavaScript -->
+            </div>
+
+            <div class="pagination">
+                <button id="prev-btn" disabled>Previous</button>
+                <span id="page-info">Page 1 of 1</span>
+                <button id="next-btn" disabled>Next</button>
+            </div>
+        </div>
+    </main>
+
+    <footer>
+        <p>&copy; 2024 SwiftFly Airlines. All Rights Reserved.</p>
+    </footer>
+
+    <script>
+        const flights = [
+            { id: 1, flightNumber: 'SF101', origin: 'New York', destination: 'London', date: '2024-10-25', price: 650 },
+            { id: 2, flightNumber: 'SF102', origin: 'London', destination: 'New York', date: '2024-10-25', price: 680 },
+            { id: 3, flightNumber: 'SF203', origin: 'Paris', destination: 'Tokyo', date: '2024-10-26', price: 1200 },
+            { id: 4, flightNumber: 'SF204', origin: 'Tokyo', destination: 'Paris', date: '2024-10-26', price: 1250 },
+            { id: 5, flightNumber: 'SF305', origin: 'Sydney', destination: 'Singapore', date: '2024-10-27', price: 890 },
+            { id: 6, flightNumber: 'SF306', origin: 'Singapore', destination: 'Sydney', date: '2024-10-27', price: 910 },
+            { id: 7, flightNumber: 'SF407', origin: 'Dubai', destination: 'Berlin', date: '2024-10-28', price: 720 },
+            { id: 8, flightNumber: 'SF408', origin: 'Berlin', destination: 'Dubai', date: '2024-10-28', price: 750 },
+            { id: 9, flightNumber: 'SF509', origin: 'Los Angeles', destination: 'Rome', date: '2024-10-29', price: 950 },
+            { id: 10, flightNumber: 'SF510', origin: 'Rome', destination: 'Los Angeles', date: '2024-10-29', price: 980 },
+            { id: 11, flightNumber: 'SF611', origin: 'Bangkok', destination: 'Sydney', date: '2024-10-30', price: 820 },
+            { id: 12, flightNumber: 'SF612', origin: 'Sydney', destination: 'Bangkok', date: '2024-10-30', price: 840 },
+            { id: 13, flightNumber: 'SF713', origin: 'Cairo', destination: 'Athens', date: '2024-11-01', price: 450 },
+            { id: 14, flightNumber: 'SF714', origin: 'Athens', destination: 'Cairo', date: '2024-11-01', price: 470 },
+            { id: 15, flightNumber: 'SF815', origin: 'Chicago', destination: 'Mexico City', date: '2024-11-02', price: 550 },
+            { id: 16, flightNumber: 'SF816', origin: 'Mexico City', destination: 'Chicago', date: '2024-11-02', price: 580 },
+            { id: 17, flightNumber: 'SF917', origin: 'Dublin', destination: 'Amsterdam', date: '2024-11-03', price: 320 },
+            { id: 18, flightNumber: 'SF918', origin: 'Amsterdam', destination: 'Dublin', date: '2024-11-03', price: 340 },
+            { id: 19, flightNumber: 'SF1019', origin: 'Mumbai', destination: 'Dubai', date: '2024-11-04', price: 450 },
+            { id: 20, flightNumber: 'SF1020', origin: 'Dubai', destination: 'Mumbai', date: '2024-11-04', price: 480 },
+            { id: 21, flightNumber: 'SF1121', origin: 'Tokyo', destination: 'Seoul', date: '2024-11-05', price: 500 },
+            { id: 22, flightNumber: 'SF1122', origin: 'Seoul', destination: 'Tokyo', date: '2024-11-05', price: 520 },
+        ];
+
+        const flightsPerPage = 5;
+        let currentPage = 1;
+        let filteredFlights = [];
+
+        const flightListEl = document.getElementById('flight-list');
+        const prevBtn = document.getElementById('prev-btn');
+        const nextBtn = document.getElementById('next-btn');
+        const pageInfoEl = document.getElementById('page-info');
+        const dateFilterEl = document.getElementById('date-filter');
+
+        function renderFlights() {
+            flightListEl.innerHTML = '';
+            const start = (currentPage - 1) * flightsPerPage;
+            const end = start + flightsPerPage;
+            const flightsToDisplay = filteredFlights.slice(start, end);
+
+            flightsToDisplay.forEach(flight => {
+                const link = document.createElement('a');
+                link.href = 'payment.html';
+                link.classList.add('flight-link');
+                
+                const card = document.createElement('div');
+                card.classList.add('flight-card');
+                card.innerHTML = `
+                    <h3>Flight ${flight.flightNumber}</h3>
+                    <p><strong>From:</strong> ${flight.origin}</p>
+                    <p><strong>To:</strong> ${flight.destination}</p>
+                    <p><strong>Date:</strong> ${flight.date}</p>
+                    <p><strong>Price:</strong> $${flight.price}</p>
+                `;
+                
+                link.appendChild(card);
+                flightListEl.appendChild(link);
+            });
+            updatePagination();
+        }
+
+        function updatePagination() {
+            const totalPages = Math.ceil(filteredFlights.length / flightsPerPage);
+            pageInfoEl.textContent = `Page ${currentPage} of ${totalPages}`;
+            prevBtn.disabled = currentPage === 1;
+            nextBtn.disabled = currentPage === totalPages || totalPages === 0;
+        }
+
+        function filterByDate() {
+            const selectedDate = dateFilterEl.value;
+            if (selectedDate) {
+                filteredFlights = flights.filter(flight => flight.date === selectedDate);
+            } else {
+                filteredFlights = [...flights];
+            }
+            currentPage = 1;
+            renderFlights();
+        }
+
+        prevBtn.addEventListener('click', () => {
+            if (currentPage > 1) {
+                currentPage--;
+                renderFlights();
+            }
+        });
+
+        nextBtn.addEventListener('click', () => {
+            const totalPages = Math.ceil(filteredFlights.length / flightsPerPage);
+            if (currentPage < totalPages) {
+                currentPage++;
+                renderFlights();
+            }
+        });
+
+        dateFilterEl.addEventListener('change', filterByDate);
+
+        document.addEventListener('DOMContentLoaded', () => {
+            filterByDate();
+        });
+    </script>
+</body>
+</html>
